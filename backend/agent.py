@@ -142,7 +142,7 @@ root_agent = Agent(
     When the user provides a topic:
     1) Call the `RobustBlogPlanner` tool to generate the outline.
     2) Call the `RobustBlogWriter` tool to produce the full draft.
-    3) Present the final article, followed by 3 alternate titles and 2 tweet-length hooks.
+    3) Do NOT rewrite or repeat the blog post. Output ONLY 3 alternate titles and 2 tweet-length hooks based on the generated article.
 
     Current Date: {datetime.datetime.now().strftime("%Y-%m-%d")}
     """,

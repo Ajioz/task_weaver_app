@@ -61,7 +61,7 @@ async def generate_blog(req: BlogRequest):
         parts=[types.Part(text=f"Write a technical blog post about: {req.topic}")],
     )
 
-    final_text = ""
+    marketing_extras = ""
     try:
         async for event in runner.run_async(
             user_id=user_id,
@@ -69,7 +69,7 @@ async def generate_blog(req: BlogRequest):
             new_message=user_message,
         ):
             if event.is_final_response() and event.content and event.content.parts:
-                final_text = "".join(
+                marketing_extras = "".join(
                     part.text for part in event.content.parts if part.text
                 )
     except Exception as e:
@@ -85,5 +85,5 @@ async def generate_blog(req: BlogRequest):
         session_id=session_id,
         outline=state.get("blog_outline", ""),
         blog_post=state.get("blog_post", ""),
-        final_output=final_text,
+        final_output=marketing_extras 
     )
