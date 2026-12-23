@@ -1,0 +1,35 @@
+# --- Secrets & Environment Variables ---
+.env
+.env.*
+!.env.example
+
+# --- Google ADK Local Artifacts & Session State ---
+.adk/
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Python Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Python Bytecode & Cache ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Build & Packaging ---
+build/
+dist/
+*.egg-info/
+
+# --- IDE & OS Files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
