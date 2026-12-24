@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
+import styles from "./page.module.css";
 
 interface BlogResult {
   session_id: string;
@@ -50,64 +51,61 @@ export default function Home() {
   }
 
   return (
-    <main className="max-w-4xl mx-auto p-8 space-y-8">
-      <h1 className="text-3xl font-bold">AI Technical Blog Generator</h1>
+    <main className={styles.container}>
+      <h1 className={styles.title}>TaskWeaver — AI Technical Blog Generator</h1>
 
-      <form onSubmit={handleGenerate} className="space-y-4">
-        <div>
-          <label className="block font-medium mb-1">Blog Topic</label>
+      <form onSubmit={handleGenerate} className={styles.form}>
+        <div className={styles.field}>
+          <label className={styles.label}>Blog Topic</label>
           <input
             type="text"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="e.g., Building Multi-Agent Loops with Google ADK"
-            className="w-full border rounded-lg p-3"
+            className={styles.input}
             required
           />
         </div>
 
-        <div>
-          <label className="block font-medium mb-1">
-            Codebase Context (Optional)
-          </label>
+        <div className={styles.field}>
+          <label className={styles.label}>Codebase Context (Optional)</label>
           <textarea
             value={context}
             onChange={(e) => setContext(e.target.value)}
             placeholder="Paste relevant code snippets or notes to weave into the post..."
             rows={4}
-            className="w-full border rounded-lg p-3 font-mono text-sm"
+            className={styles.textarea}
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-black text-white px-6 py-3 rounded-lg font-medium disabled:opacity-50"
-        >
-          {loading
-            ? "Planning & Writing (this takes ~20s)..."
-            : "Generate Post"}
+        <button type="submit" disabled={loading} className={styles.button}>
+          {loading ? "Planning & Writing (~20s)..." : "Generate Post"}
         </button>
       </form>
 
-      {error && (
-        <div className="p-4 bg-red-50 text-red-700 rounded-lg border border-red-200">
-          {error}
-        </div>
-      )}
+      {error && <div className={styles.error}>{error}</div>}
 
       {result && (
-        <div className="space-y-8">
-          <section className="p-6 border rounded-lg bg-gray-50">
-            <h2 className="text-xl font-semibold mb-4">Generated Outline</h2>
-            <article className="prose max-w-none">
+        <div className={styles.results}>
+          <section className={`${styles.card} ${styles.outlineCard}`}>
+            <h2 className={styles.cardHeading}>Generated Outline</h2>
+            <article className={styles.markdown}>
               <ReactMarkdown>{result.outline}</ReactMarkdown>
             </article>
           </section>
 
-          <section className="p-6 border rounded-lg">
-            <h2 className="text-xl font-semibold mb-4">Full Article & Hooks</h2>
-            <article className="prose max-w-none">
+          <section className={styles.card}>
+            <h2 className={styles.cardHeading}>Full Technical Article</h2>
+            <article className={styles.markdown}>
+              <ReactMarkdown>{result.blog_post}</ReactMarkdown>
+            </article>
+          </section>
+
+          <section className={styles.card}>
+            <h2 className={styles.cardHeading}>
+              Alternate Titles & Social Hooks
+            </h2>
+            <article className={styles.markdown}>
               <ReactMarkdown>{result.final_output}</ReactMarkdown>
             </article>
           </section>
