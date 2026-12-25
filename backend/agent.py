@@ -129,8 +129,9 @@ robust_blog_writer = LoopAgent(
 
 
 # --- Expose Sub-Agents as Tools -------------------------
-planner_tool = agent_tool.AgentTool(agent=robust_blog_planner)
-writer_tool = agent_tool.AgentTool(agent=robust_blog_writer)
+AgentTool = agent_tool.AgentTool
+planner_tool = AgentTool(agent=robust_blog_planner)
+writer_tool = AgentTool(agent=robust_blog_writer)
 
 
 # --- Root Agent -----------------------------------------
