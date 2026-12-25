@@ -32,6 +32,33 @@ class StopLoopIfValid(BaseAgent):
             actions=EventActions(escalate=is_valid),
         )
 
+"""
+# same above
+class StopLoopIfValid(BaseAgent):
+    validation_key: str
+
+    def __init__(self, name: str, validation_key: str):
+        super().__init__(
+            name=name,
+            validation_key=validation_key
+        )
+
+    async def _run_async_impl(
+        self, ctx: InvocationContext
+    ) -> AsyncGenerator[Event, None]:
+
+        result = str(
+            ctx.session.state.get(self.validation_key, "")
+        ).strip().lower()
+
+        yield Event(
+            author=self.name,
+            actions=EventActions(
+                escalate=(result == "ok")
+            ),
+        )
+"""
+
 
 # --- Sub-Agent: Planner ---------------------------------
 blog_planner = Agent(
